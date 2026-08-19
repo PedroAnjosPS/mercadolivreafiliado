@@ -1,25 +1,22 @@
 // Gerando produtos
 const produtos = [
     {
-        nome: "Headset Gamer",
-        preco: 149.90,
-        categoria: "Informática",
-        imagem: "https://exemplo.com/headset.jpg",
-        link: "SEU_LINK_DE_AFILIADO"
+        "titulo": "Calça Alfaiataria Masculina Bengaline Skinny Premium",
+        "preco": 62.99,
+        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_989215-MLB110793790596_052026-F-calca-alfaiataria-masculina-bengaline-skinny-premium.webp",
+        "linkAfiliado": "https://meli.la/1NixPWq"
     },
     {
-        nome: "Teclado Mecânico",
-        preco: 199.90,
-        categoria: "Informática",
-        imagem: "https://exemplo.com/teclado.jpg",
-        link: "SEU_LINK_DE_AFILIADO"
+        "titulo": "Camiseta Sepultura Roots",
+        "preco": 69.90,
+        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_942164-MLB91323956463_082025-F-camiseta-sepultura-roots.webp",
+        "linkAfiliado": "https://meli.la/1KFcZHq"
     },
     {
-        nome: "Mouse Gamer",
-        preco: 89.90,
-        categoria: "Informática",
-        imagem: "https://exemplo.com/mouse.jpg",
-        link: "SEU_LINK_DE_AFILIADO"
+        "titulo": "Cd Black Sabbath: Black Sabbath ",
+        "preco": 37.90,
+        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_644840-MLB72980554341_112023-F-cd-black-sabbath-black-sabbath.webp",
+        "linkAfiliado": "https://meli.la/2DT958L"
     }
 ];
 
@@ -30,42 +27,23 @@ function carregarProdutos() {
     produtos.forEach(produto => {
         const card = document.createElement("div");
 
+        // Formatando o preço do produto
+        const precoFormatado = produto.preco.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
         card.classList.add("col-md-4", "mb-4");
 
         card.innerHTML = `
-            <div class="card h-100">
-
-                <img 
-                    src="${produto.imagem}" 
-                    class="card-img-top"
-                    alt="${produto.nome}"
-                >
-
-                <div class="card-body">
-
-                    <h5 class="card-title">
-                        ${produto.nome}
-                    </h5>
-
-                    <p class="card-text">
-                        ${produto.categoria}
-                    </p>
-
-                    <p class="fw-bold">
-                        R$ ${produto.preco.toFixed(2)}
-                    </p>
-
-                    <a 
-                        href="${produto.link}"
-                        target="_blank"
-                        class="btn btn-primary"
-                    >
-                        Ver produto
-                    </a>
-
-                </div>
-
-            </div>
+            <a href="${produto.linkAfiliado}" 
+            target="_blank"
+            class="card">
+                <img src="${produto.imagem}" alt="${produto.titulo}">
+                <h3>${produto.titulo}</h3>
+                <p class="preco">${precoFormatado}</p>
+                
+            </a>
         `;
 
         listaProdutos.appendChild(card);
