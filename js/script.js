@@ -17,6 +17,12 @@ const produtos = [
         "preco": 37.90,
         "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_644840-MLB72980554341_112023-F-cd-black-sabbath-black-sabbath.webp",
         "linkAfiliado": "https://meli.la/2DT958L"
+    },
+    {
+        "titulo": "Smartphone Motorola Moto G06 - 128gb 4gb Ram + 8gb Ram Boost E Camera 50mp Com Ai Bateria De 5200 Mah Tela 6.9 - Azul Marinho",
+        "preco": 719.10,
+        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_657060-MLA104761778541_012026-F.webp",
+        "linkAfiliado": "https://meli.la/1o3Fg71"
     }
 ];
 
@@ -32,8 +38,6 @@ function carregarProdutos() {
             style: "currency",
             currency: "BRL"
         });
-
-        card.classList.add("col-md-4", "mb-4");
 
         card.innerHTML = `
             <a href="${produto.linkAfiliado}" 
