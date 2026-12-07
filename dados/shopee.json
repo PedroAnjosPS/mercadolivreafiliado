@@ -7,5 +7,34 @@
     "imagem": "https://endereco-da-imagem.jpg",
     "link": "https://s.shopee.com.br/SEU_LINK_DE_AFILIADO"
   },
-  "produtos": []
+  "produtos": [
+    {
+      "titulo": "Creatina Monohidratada Pura 300g Dark Lab - 100% Pura",
+      "preco": 39.9,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l8-ms0du9lcw8p1d3.webp",
+      "link": "https://s.shopee.com.br/4fyMPIc8sL"
+    },
+    {
+      "titulo": "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta",
+      "preco": 88.35,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m5-mv3iib53t4owb4@resize_w450_nl.webp",
+      "link": "https://s.shopee.com.br/2qWiE7nD7a"
+    },
+    {
+      "titulo": "Bota Coturno Masculino Adventure De Qualidade e Barato Mega Oferta",
+      "preco": 49.8,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mruiyl5o5hj8dc@resize_w450_nl.webp",
+      "link": "https://s.shopee.com.br/2qWiEBGJcN"
+    },
+    {
+      "titulo": "Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coffee Cappuccino Kit Talheres",
+      "preco": 190,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-ms42s3kelced28.webp",
+      "link": "https://s.shopee.com.br/2qWiEFsi4F"
+    }
+  ]
 }

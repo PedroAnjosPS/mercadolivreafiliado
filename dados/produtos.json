@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-07T01:02:33.129Z",
+  "atualizadoEm": "2026-12-07T01:43:14.449Z",
   "produtos": [
     {
       "id": "https://meli.la/1NixPWq",
@@ -119,6 +119,46 @@
       "precoOriginal": 659,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_784743-MLA99443026688_112025-F.webp",
       "link": "https://meli.la/298GAA7",
+      "origem": "manual"
+    },
+    {
+      "id": "https://s.shopee.com.br/4fyMPIc8sL",
+      "loja": "shopee",
+      "titulo": "Creatina Monohidratada Pura 300g Dark Lab - 100% Pura",
+      "preco": 39.9,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l8-ms0du9lcw8p1d3.webp",
+      "link": "https://s.shopee.com.br/4fyMPIc8sL",
+      "origem": "manual"
+    },
+    {
+      "id": "https://s.shopee.com.br/2qWiE7nD7a",
+      "loja": "shopee",
+      "titulo": "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta",
+      "preco": 88.35,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m5-mv3iib53t4owb4@resize_w450_nl.webp",
+      "link": "https://s.shopee.com.br/2qWiE7nD7a",
+      "origem": "manual"
+    },
+    {
+      "id": "https://s.shopee.com.br/2qWiEBGJcN",
+      "loja": "shopee",
+      "titulo": "Bota Coturno Masculino Adventure De Qualidade e Barato Mega Oferta",
+      "preco": 49.8,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mruiyl5o5hj8dc@resize_w450_nl.webp",
+      "link": "https://s.shopee.com.br/2qWiEBGJcN",
+      "origem": "manual"
+    },
+    {
+      "id": "https://s.shopee.com.br/2qWiEFsi4F",
+      "loja": "shopee",
+      "titulo": "Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coffee Cappuccino Kit Talheres",
+      "preco": 190,
+      "precoOriginal": null,
+      "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-ms42s3kelced28.webp",
+      "link": "https://s.shopee.com.br/2qWiEFsi4F",
       "origem": "manual"
     }
   ]
