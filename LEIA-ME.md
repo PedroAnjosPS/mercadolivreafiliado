@@ -18,7 +18,7 @@ Site 100% estático (só HTML, CSS e JavaScript), publicado no GitHub Pages.
 ```
 
 - `index.html`, `style/style.css`, `js/script.js`: o site. Você **não** precisa mexer neles para trocar produtos.
-- `dados/produtos.json`: **gerado automaticamente**. É o que o site lê. Não edite à mão.
+- `dados/produtos.json` e `dados/produtos.js`: **gerados automaticamente**. É o que o site lê. Não edite à mão.
 - `dados/mercadolivre.json`: sua lista de produtos do Mercado Livre, com seus links de afiliado.
 - `dados/shopee.json`: lista manual da Shopee (opcional).
 - `dados/shopee-config.json`: palavras-chave para a busca automática na Shopee.
@@ -56,7 +56,7 @@ O que você precisa fazer **uma vez**:
 1. No painel de afiliados da Shopee, solicitar acesso à **Open API**
    (pode ser preciso preencher um formulário e esperar aprovação).
 2. Pegar o **App ID** e o **Secret**.
-3. Cadastrar no GitHub como Secrets (passo 5 abaixo): `SHOPEE_APP_ID` e `SHOPEE_SECRET`.
+3. Cadastrar no GitHub como Secrets (passo 6 abaixo): `SHOPEE_APP_ID` e `SHOPEE_SECRET`.
 4. Ajustar as palavras-chave em `dados/shopee-config.json`.
 
 > ⚠️ O script foi escrito seguindo o formato público da API (GraphQL `productOfferV2` com
@@ -98,7 +98,45 @@ portal de afiliados (ou pela barra de afiliado ao navegar logado). Por isso:
 
 ---
 
-## 4. Como adicionar um produto do Mercado Livre (passo a passo)
+## 4. Jeito fácil: o Assistente de ofertas ⭐
+
+Na pasta do projeto, dê **dois cliques em `assistente.cmd`**. Não precisa instalar nada.
+
+```
+==================== ConecFerta - Assistente ====================
+  1. Adicionar produtos (colar links de afiliado)
+  2. Atualizar preços do Mercado Livre
+  3. Remover um produto
+  4. Abrir a vitrine para conferir
+  5. Salvar no Git (commit) e enviar
+  0. Sair
+```
+
+**Seu trabalho fica só nisto:**
+
+1. Navegue pelo Mercado Livre normalmente (logado na sua conta), por exemplo pela página de ofertas.
+2. Achou um produto bom? Use **Compartilhar** da barra de afiliado (ou o Gerador de links) e copie o link `meli.la/...`.
+3. No assistente, opção **1**, cole os links (um por linha, ou vários na mesma linha). Enter numa linha vazia termina.
+4. O assistente abre cada link como um visitante (**sem usar sua senha**) e preenche sozinho:
+   **nome, preço, preço antigo (desconto) e foto em alta resolução**.
+5. Opção **4** para conferir, opção **5** para fazer o commit e enviar para o GitHub.
+
+**Opção 2 (atualizar preços):** reconfere todos os produtos do Mercado Livre e corrige preços e descontos.
+Se um link não levar mais ao produto (anúncio acabou), ele avisa e você remove pela opção 3.
+
+**Shopee no assistente:** cole o link `s.shopee.com.br/...` normalmente. A página da Shopee quase não
+mostra dados sem um navegador de verdade, então o assistente vai **perguntar** o nome, o preço e o
+endereço da foto. Para a Shopee, o caminho realmente automático é a Open API (seção 3).
+
+Também dá para usar sem o menu, no PowerShell:
+
+```powershell
+.\scripts\assistente.ps1 -AtualizarPrecos
+```
+
+---
+
+## 5. Jeito manual: editar o arquivo à mão
 
 1. Entre no portal de afiliados do Mercado Livre e abra o **Gerador de links**.
 2. Cole o endereço do produto e copie o link gerado (`https://meli.la/...`).
@@ -129,7 +167,7 @@ portal de afiliados (ou pela barra de afiliado ao navegar logado). Por isso:
 
 ---
 
-## 5. Como cadastrar as chaves no GitHub Secrets
+## 6. Como cadastrar as chaves no GitHub Secrets
 
 1. No GitHub, abra o repositório > **Settings** > **Secrets and variables** > **Actions**.
 2. Clique em **New repository secret**.
@@ -148,12 +186,11 @@ Se o site não atualizar depois que o robô salvar um novo `produtos.json`, vá 
 
 ---
 
-## 6. Testar no seu computador
+## 7. Testar no seu computador
 
-Abrir o `index.html` com dois cliques **não** carrega as ofertas, porque o navegador
-bloqueia a leitura de arquivos `.json` direto do disco. Use um servidor local:
-
-- **VS Code:** instale a extensão *Live Server* e clique em **Go Live**.
+É só abrir o `index.html` com dois cliques. As ofertas vêm do arquivo `dados/produtos.js`
+(a mesma informação do `produtos.json`, num formato que o navegador aceita ler direto do disco).
+Os dois arquivos são gerados juntos pelo robô; não edite nenhum deles à mão.
 
 Para rodar o robô no seu PC (opcional), instale o Node.js 20+ e, no PowerShell, na pasta do projeto:
 
@@ -163,7 +200,7 @@ node scripts/atualizar-ofertas.mjs
 
 ---
 
-## 7. Marca e direitos
+## 8. Marca e direitos
 
 - A logo **ConecFerta** (`imgs/conecferta-logo.svg`) é original, desenhada em SVG para este projeto.
 - As logos do Mercado Livre foram removidas. O site cita "Mercado Livre" e "Shopee" só em

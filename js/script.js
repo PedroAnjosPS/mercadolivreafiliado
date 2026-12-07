@@ -137,10 +137,14 @@ function renderizar() {
 async function carregarProdutos() {
     const status = document.getElementById("status");
     try {
-        // "no-cache" faz o navegador sempre conferir se há ofertas novas
-        const resposta = await fetch(ARQUIVO_DADOS, { cache: "no-cache" });
-        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
-        const dados = await resposta.json();
+        // 1º: dados/produtos.js (carregado no index.html) — funciona até em file://
+        // 2º: se ele não existir, tenta ler dados/produtos.json
+        let dados = window.CONECFERTA_DADOS;
+        if (!dados) {
+            const resposta = await fetch(ARQUIVO_DADOS, { cache: "no-cache" });
+            if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+            dados = await resposta.json();
+        }
 
         todosProdutos = (dados.produtos || []).filter(p =>
             p && p.titulo && Number(p.preco) > 0 &&

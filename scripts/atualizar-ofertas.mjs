@@ -242,14 +242,20 @@ async function main() {
         return;
     }
 
-    if (JSON.stringify(produtos) === JSON.stringify(anterior.produtos)) {
+    const existeJs = await readFile(new URL("produtos.js", PASTA), "utf8").then(() => true, () => false);
+    if (existeJs && JSON.stringify(produtos) === JSON.stringify(anterior.produtos)) {
         log(`Nada mudou (${produtos.length} produtos). Arquivo mantido.`);
         return;
     }
 
     const saida = { atualizadoEm: new Date().toISOString(), produtos };
-    await writeFile(new URL("produtos.json", PASTA), JSON.stringify(saida, null, 2) + "\n", "utf8");
-    log(`produtos.json gravado com ${produtos.length} produtos.`);
+    const json = JSON.stringify(saida, null, 2);
+    await writeFile(new URL("produtos.json", PASTA), json + "\n", "utf8");
+    // Mesma informação em .js: o site consegue ler até abrindo o index.html direto do disco
+    await writeFile(new URL("produtos.js", PASTA),
+        "// Arquivo gerado automaticamente por scripts/atualizar-ofertas.mjs — não edite à mão.\n" +
+        "window.CONECFERTA_DADOS = " + json + ";\n", "utf8");
+    log(`produtos.json e produtos.js gravados com ${produtos.length} produtos.`);
 }
 
 main().catch(e => {
