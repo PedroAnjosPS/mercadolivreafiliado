@@ -43,14 +43,6 @@
     },
     {
       "id": "",
-      "titulo": "Notebook Gamer Dell Alienware C7 16gb Rtx 4050 W11 - A35",
-      "preco": 7029.05,
-      "precoOriginal": null,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_973553-MLA106776428822_022026-F.webp",
-      "link": "https://meli.la/1iRGs6s"
-    },
-    {
-      "id": "",
       "titulo": "Chinelo Havaianas Top Adulto - Primavera/verão",
       "preco": 35.9,
       "precoOriginal": null,
@@ -64,6 +56,46 @@
       "precoOriginal": null,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_816115-MLA99700920860_122025-F.webp",
       "link": "https://meli.la/2C1M5wj"
+    },
+    {
+      "id": "",
+      "titulo": "Pendrive Kingston 64gb Datatraveler Exodia M Dtxm Melhor",
+      "preco": 69.47,
+      "precoOriginal": 78.62,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_642085-MLA100008963737_122025-F.webp",
+      "link": "https://meli.la/21sisCP"
+    },
+    {
+      "id": "",
+      "titulo": "Ocarina Cerâmica Alto C 12 Tons Estojo Azul",
+      "preco": 57.53,
+      "precoOriginal": null,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_775382-CBT112656908576_062026-F.webp",
+      "link": "https://meli.la/2LsRAQ8"
+    },
+    {
+      "id": "",
+      "titulo": "Controle Knup KP-CN700 USB Multiplataforma PS3 Switch PC Preto",
+      "preco": 62.95,
+      "precoOriginal": 74.9,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_836371-MLA91562914826_092025-F.webp",
+      "link": "https://meli.la/2ckgHMV"
+    },
+    {
+      "id": "",
+      "titulo": "Guarda Roupas Com Espelho 4 Portas Cadis Demóbile Cor Amendola Touch",
+      "preco": 1519,
+      "precoOriginal": null,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_984704-MLB120789870748_112026-F.webp",
+      "link": "https://meli.la/2ph9qKS"
+    },
+    {
+      "id": "",
+      "titulo": "Micro-ondas Electrolux 23L Branco Efficient com Descongelamento Assistido ME23B",
+      "preco": 406.43,
+      "precoOriginal": 659,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_784743-MLA99443026688_112025-F.webp",
+      "link": "https://meli.la/298GAA7"
     }
   ]
 }
