@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" role="img" aria-label="ConecFerta">
+  <defs>
+    <linearGradient id="cf-fundo-logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9AA8F7"/>
+      <stop offset="1" stop-color="#B49AF5"/>
+    </linearGradient>
+  </defs>
+  <!-- ícone -->
+  <rect width="64" height="64" rx="16" fill="url(#cf-fundo-logo)"/>
+  <g transform="rotate(-30 32 33)">
+    <path d="M23 21h21a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H23l-11-12z" fill="#FFFFFF"/>
+    <circle cx="21" cy="33" r="3" fill="#A3A0F6"/>
+    <circle cx="32" cy="28.5" r="2.6" fill="#6E74E0"/>
+    <circle cx="41" cy="37.5" r="2.6" fill="#6E74E0"/>
+    <path d="M42 27.5 31 38.5" stroke="#6E74E0" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <path d="M50 8l1.6 4.4L56 14l-4.4 1.6L50 20l-1.6-4.4L44 14l4.4-1.6z" fill="#FFFFFF" opacity=".9"/>
+  <!-- nome -->
+  <text x="78" y="43" font-family="'Poppins','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#2E2B5F">Conec</tspan><tspan fill="#6E74E0">Ferta</tspan>
+  </text>
+</svg>

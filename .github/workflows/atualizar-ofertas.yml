@@ -1,0 +1,58 @@
+# Atualiza dados/produtos.json automaticamente, sem servidor próprio.
+# Roda nos computadores do GitHub (gratuito para repositórios públicos).
+name: Atualizar ofertas
+
+on:
+  schedule:
+    # A cada 6 horas (horário UTC). O GitHub pode atrasar alguns minutos.
+    - cron: "17 */6 * * *"
+  # Permite rodar na mão: aba Actions > Atualizar ofertas > Run workflow
+  workflow_dispatch:
+  # Roda também quando você editar as listas manuais
+  push:
+    branches: [main]
+    paths:
+      - "dados/mercadolivre.json"
+      - "dados/shopee.json"
+      - "dados/shopee-config.json"
+      - "scripts/atualizar-ofertas.mjs"
+
+permissions:
+  contents: write   # necessário para salvar o produtos.json no repositório
+
+concurrency:
+  group: atualizar-ofertas
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Gerar produtos.json
+        run: node scripts/atualizar-ofertas.mjs
+        env:
+          # Chaves guardadas em Settings > Secrets and variables > Actions.
+          # Se algum segredo não existir, o script simplesmente pula essa parte.
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+
+      - name: Salvar alterações (se houver)
+        run: |
+          if git diff --quiet -- dados/produtos.json; then
+            echo "Nenhuma oferta mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/produtos.json
+          git commit -m "Atualiza ofertas automaticamente"
+          git push

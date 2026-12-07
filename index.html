@@ -3,38 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Página Inicial</title>
+    <title>ConecFerta — ofertas selecionadas</title>
+    <meta name="description" content="ConecFerta: ofertas selecionadas do Mercado Livre e da Shopee, atualizadas automaticamente.">
+    <link rel="icon" href="imgs/conecferta-icone.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style/style.css">
-    <link rel="shortcut icon" href="imgs/favicon.ico" type="image/x-icon">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   </head>
   <body>
-    
-    <header>
 
-        <img src="imgs/Logotipo_MercadoLivre.png" alt="logo do Mercado Livre" id="logo-img">
+    <header class="topo">
+      <div class="topo-conteudo">
+        <a href="./" class="marca" aria-label="ConecFerta - página inicial">
+          <img src="imgs/conecferta-logo.svg" alt="ConecFerta" id="logo-img">
+        </a>
 
-        <div class="input-group">
-            <input type="text" class="form-control" placeholder="Pesquisar produtos...">
-            <button class="btn btn-primary" type="button">
-                Buscar
-            </button>
-        </div> 
-
+        <form class="busca" id="form-busca" role="search">
+          <input type="search" id="campo-busca" placeholder="Pesquisar ofertas..." aria-label="Pesquisar ofertas" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
     </header>
 
     <main>
+      <section class="destaque">
+        <h1>Ofertas conectadas a você</h1>
+        <p>Achados selecionados do Mercado Livre e da Shopee, num só lugar.</p>
 
-        <section id="lista-produtos">
-        </section>
+        <div class="filtros" role="group" aria-label="Filtrar por loja">
+          <button type="button" class="filtro ativo" data-loja="todas">Todas</button>
+          <button type="button" class="filtro" data-loja="mercadolivre">Mercado Livre</button>
+          <button type="button" class="filtro" data-loja="shopee">Shopee</button>
+        </div>
+      </section>
 
+      <p id="status" class="status" aria-live="polite">Carregando ofertas...</p>
+
+      <section id="lista-produtos" aria-label="Lista de ofertas"></section>
     </main>
 
-    <!-- Js local -->
-    <script src="js/script.js"></script>
+    <footer class="rodape">
+      <p>
+        <strong>Aviso:</strong> alguns links deste site são links de afiliado. Se você comprar por eles,
+        posso receber uma comissão, sem nenhum custo extra para você. Preços e disponibilidade podem
+        mudar a qualquer momento; confira sempre na página da loja.
+      </p>
+      <p>Mercado Livre e Shopee são marcas de seus respectivos donos. A ConecFerta é um site independente que participa dos programas de afiliados dessas lojas e não tem outro vínculo com elas.</p>
+      <p id="atualizado-em" class="atualizado"></p>
+    </footer>
 
-    <!-- Js Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>

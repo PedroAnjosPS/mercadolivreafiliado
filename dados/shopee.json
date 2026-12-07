@@ -1,0 +1,11 @@
+{
+  "_ajuda": "Lista MANUAL de produtos da Shopee (opcional). Use quando ainda não tiver acesso à Open API, ou para fixar um produto específico. O 'link' DEVE ser o seu link de afiliado (s.shopee.com.br/... ou shp.ee/...), gerado no painel de afiliados da Shopee. Copie o modelo abaixo de 'modelo' para dentro de 'produtos'. Veja o LEIA-ME.md.",
+  "modelo": {
+    "titulo": "Nome do produto",
+    "preco": 49.90,
+    "precoOriginal": 79.90,
+    "imagem": "https://endereco-da-imagem.jpg",
+    "link": "https://s.shopee.com.br/SEU_LINK_DE_AFILIADO"
+  },
+  "produtos": []
+}
