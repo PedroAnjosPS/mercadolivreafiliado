@@ -14,7 +14,7 @@ const NOMES_LOJAS = {
 // Só aceitamos links seguros (https) destas lojas
 const DOMINIOS_PERMITIDOS = [
     "meli.la", "mercadolivre.com.br", "mercadolivre.com", "mercadolibre.com",
-    "shopee.com.br", "s.shopee.com.br", "shp.ee"
+    "shopee.com.br", "s.shopee.com.br", "shp.ee", "shope.ee"
 ];
 
 let todosProdutos = [];

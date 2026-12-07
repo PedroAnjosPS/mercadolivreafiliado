@@ -27,7 +27,7 @@ const ML_API = "https://api.mercadolibre.com";
 
 const DOMINIOS = {
     mercadolivre: ["meli.la", "mercadolivre.com.br", "mercadolivre.com", "mercadolibre.com"],
-    shopee: ["shopee.com.br", "s.shopee.com.br", "shp.ee"]
+    shopee: ["shopee.com.br", "s.shopee.com.br", "shp.ee", "shope.ee"]
 };
 
 const log = (...a) => console.log("[ofertas]", ...a);

@@ -27,7 +27,7 @@ $Cultura = [Globalization.CultureInfo]::InvariantCulture
 $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 $Dominios = [ordered]@{
     mercadolivre = @('meli.la', 'mercadolivre.com.br', 'mercadolivre.com', 'mercadolibre.com')
-    shopee       = @('shopee.com.br', 's.shopee.com.br', 'shp.ee')
+    shopee       = @('shopee.com.br', 's.shopee.com.br', 'shp.ee', 'shope.ee')
 }
 
 # ---------------- utilidades ----------------
@@ -158,26 +158,126 @@ function Read-ProdutoMercadoLivre([string]$html) {
     return [pscustomobject]@{ titulo = $titulo; preco = $preco; precoOriginal = $precoOriginal; imagem = $imagem }
 }
 
-function Read-ProdutoShopee([string]$html) {
-    $titulo = Get-Meta $html 'og:title'
-    if ($titulo) { $titulo = $titulo -replace '\s*\|\s*Shopee.*$', '' }
-    return [pscustomobject]@{ titulo = $titulo; preco = $null; precoOriginal = $null; imagem = (Get-Meta $html 'og:image') }
+# ---------------- Shopee ----------------
+# A Shopee bloqueia programas que tentam ler a página do produto (responde "403 proibido").
+# Por isso o assistente NÃO lê a página: ele só confere para onde o link aponta
+# (código da loja, do produto e sua etiqueta de afiliado). Os dados vêm:
+#   1) da Shopee Affiliate Open API, se você tiver as chaves; ou
+#   2) de você, com a página do produto aberta no navegador para copiar.
+
+function Get-ChavesShopee {
+    $id = $env:SHOPEE_APP_ID; $sec = $env:SHOPEE_SECRET
+    $arq = Join-Path $Raiz 'config.local.json'   # arquivo ignorado pelo Git (.gitignore)
+    if ((-not $id -or -not $sec) -and (Test-Path $arq)) {
+        $c = Get-Content -Raw -Encoding UTF8 $arq | ConvertFrom-Json
+        $id = $c.SHOPEE_APP_ID; $sec = $c.SHOPEE_SECRET
+    }
+    if ($id -and $sec) { return @{ id = "$id"; secret = "$sec" } }
+    return $null
+}
+
+# Segue só os redirecionamentos do link curto (s.shopee.com.br, shp.ee...), sem baixar a página
+function Resolve-LinkShopee([string]$link) {
+    $atual = $link
+    for ($i = 0; $i -lt 5; $i++) {
+        $u = [Uri]$atual
+        if ($u.Host -match '(^|\.)shopee\.com\.br$' -and $u.Host -ne 's.shopee.com.br') { break }
+        $req = [Net.HttpWebRequest]::Create($atual)
+        $req.AllowAutoRedirect = $false
+        $req.Method = 'HEAD'
+        $req.UserAgent = 'ConecFerta-Assistente/1.0'
+        $req.Timeout = 20000
+        try { $res = $req.GetResponse() } catch [Net.WebException] { $res = $_.Exception.Response; if (-not $res) { throw } }
+        $loc = $res.Headers['Location']
+        $res.Close()
+        if (-not $loc) { break }
+        $atual = (New-Object Uri ([Uri]$atual), $loc).AbsoluteUri
+    }
+    $u = [Uri]$atual
+    $shop = $null; $item = $null
+    # formatos: /nome-do-produto-i.LOJA.ITEM  |  /product/LOJA/ITEM  |  /usuario/LOJA/ITEM
+    $m = [regex]::Match($u.AbsolutePath, '-i\.(\d+)\.(\d+)')
+    if (-not $m.Success) { $m = [regex]::Match($u.AbsolutePath, '^/(?:[^/]+/)?(\d+)/(\d+)/?$') }
+    if ($m.Success) { $shop = $m.Groups[1].Value; $item = $m.Groups[2].Value }
+    $afiliado = $null
+    $m = [regex]::Match($u.Query, '(?:^|[?&])utm_source=(an_\d+)')
+    if ($m.Success) { $afiliado = $m.Groups[1].Value }
+    return [pscustomobject]@{ Url = $atual; ShopId = $shop; ItemId = $item; Afiliado = $afiliado }
+}
+
+function Get-ProdutoApiShopee($chaves, [string]$shopId, [string]$itemId) {
+    $query = "{ productOfferV2(shopId: $shopId, itemId: $itemId, page: 1, limit: 1) { nodes { productName priceMin priceDiscountRate imageUrl } } }"
+    $corpo = '{"query":' + (ConvertTo-Json $query) + '}'
+    $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $hash = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes("$($chaves.id)$ts$corpo$($chaves.secret)"))
+    $assinatura = -join ($hash | ForEach-Object { $_.ToString('x2') })
+    $r = Invoke-WebRequest -Method Post -Uri 'https://open-api.affiliate.shopee.com.br/graphql' -UseBasicParsing `
+        -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes($corpo)) -TimeoutSec 30 `
+        -Headers @{ Authorization = "SHA256 Credential=$($chaves.id), Timestamp=$ts, Signature=$assinatura" }
+    $json = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json
+    if ($json.errors) { throw ($json.errors | ConvertTo-Json -Compress -Depth 5) }
+    $n = @($json.data.productOfferV2.nodes)[0]
+    if (-not $n) { return $null }
+    $preco = ConvertTo-Preco $n.priceMin
+    $desc = [double]("0$($n.priceDiscountRate)")
+    $orig = $null
+    if ($preco -and $desc -gt 0 -and $desc -lt 100) { $orig = [Math]::Round($preco / (1 - $desc / 100), 2) }
+    return [pscustomobject]@{ titulo = $n.productName; preco = $preco; precoOriginal = $orig; imagem = $n.imageUrl }
+}
+
+function Get-DadosShopee([string]$link, [bool]$perguntar) {
+    $p = [pscustomobject]@{ titulo = $null; preco = $null; precoOriginal = $null; imagem = $null }
+    $info = $null
+    try { $info = Resolve-LinkShopee $link } catch { Write-Aviso "Não consegui abrir o link ($($_.Exception.Message))." }
+
+    if ($info) {
+        if ($info.Afiliado) {
+            Write-Ok "Link de afiliado da Shopee reconhecido (etiqueta $($info.Afiliado))."
+        } else {
+            Write-Aviso 'Esse link NÃO tem a sua etiqueta de afiliado (utm_source=an_...). Sem ela você não ganha comissão.'
+            Write-Host  '       Gere o link pelo botão de afiliado no app ou no painel affiliate.shopee.com.br.'
+            if ($perguntar -and (Read-Host '    Adicionar mesmo assim? (s/n)') -notmatch '^[sS]') { return $null }
+        }
+        $chaves = Get-ChavesShopee
+        if ($chaves -and $info.ShopId) {
+            try {
+                $api = Get-ProdutoApiShopee $chaves $info.ShopId $info.ItemId
+                if ($api -and $api.titulo -and $api.preco) { $p = $api; Write-Ok 'Dados lidos pela Shopee Open API.' }
+            } catch { Write-Aviso "A Shopee Open API recusou o pedido: $($_.Exception.Message)" }
+        }
+    }
+
+    if ($perguntar -and (-not $p.titulo -or -not $p.preco -or -not $p.imagem)) {
+        Write-Aviso 'A Shopee não deixa programas lerem a página do produto, então preciso da sua ajuda.'
+        if ($info -and $info.ShopId) {
+            Write-Host '       Abri o produto no seu navegador: copie de lá o nome, o preço e a foto.'
+            Start-Process "https://shopee.com.br/product/$($info.ShopId)/$($info.ItemId)"
+        }
+        $p = Complete-Produto $p $true
+    }
+    if (-not $p.titulo -or -not $p.preco) { return $null }
+    return $p
 }
 
 # Pergunta ao usuário o que a página não informou
-function Complete-Produto($p) {
+function Complete-Produto($p, [bool]$pedirPrecoAntigo = $false) {
     if (-not $p.titulo) { $p.titulo = Read-Host '    Nome do produto' }
     while (-not $p.preco) {
         $p.preco = ConvertTo-Preco (Read-Host '    Preço atual (ex.: 49,90)')
     }
-    if (-not $p.imagem -or -not $p.imagem.StartsWith('https://')) {
+    if ($pedirPrecoAntigo -and -not $p.precoOriginal) {
+        $p.precoOriginal = ConvertTo-Preco (Read-Host '    Preço antigo, o riscado (Enter se não tiver)')
+    }
+    while (-not $p.imagem -or -not "$($p.imagem)".StartsWith('https://')) {
         Write-Host '    Na página do produto, clique com o botão direito na foto > "Copiar endereço da imagem".'
-        $p.imagem = Read-Host '    Endereço da imagem'
+        $p.imagem = (Read-Host '    Endereço da imagem').Trim()
     }
     return $p
 }
 
 function Get-DadosDoLink([string]$link, [string]$loja, [bool]$perguntar) {
+    if ($loja -eq 'shopee') { return Get-DadosShopee $link $perguntar }
     try {
         $pag = Get-Pagina $link
     } catch {
@@ -185,7 +285,7 @@ function Get-DadosDoLink([string]$link, [string]$loja, [bool]$perguntar) {
         if (-not $perguntar) { return $null }
         $pag = [pscustomobject]@{ Html = ''; Url = $link }
     }
-    if ($loja -eq 'mercadolivre') { $p = Read-ProdutoMercadoLivre $pag.Html } else { $p = Read-ProdutoShopee $pag.Html }
+    $p = Read-ProdutoMercadoLivre $pag.Html
     if ($perguntar -and (-not $p.titulo -or -not $p.preco -or -not $p.imagem)) {
         Write-Aviso 'A página não mostrou todos os dados. Complete abaixo:'
         $p = Complete-Produto $p
@@ -301,7 +401,19 @@ function Update-Precos($listas) {
         Start-Sleep -Milliseconds 1200   # calma com o site da loja
     }
     if ($listas.shopee.Count -gt 0) {
-        Write-Aviso 'Preços da Shopee não são conferidos aqui (a página não mostra o preço sem navegador). Use a Open API ou edite à mão.'
+        if (Get-ChavesShopee) {
+            foreach ($p in $listas.shopee) {
+                Write-Host "- $($p.titulo)"
+                $d = Get-DadosShopee $p.link $false
+                if (-not $d) { $problemas += $p; Write-Aviso 'Não consegui ler pela Open API.'; continue }
+                if ($d.preco -ne (ConvertTo-Preco $p.preco) -or $d.precoOriginal -ne (ConvertTo-Preco $p.precoOriginal)) {
+                    Write-Ok "Preço: $(Format-Real $p.preco) -> $(Format-Real $d.preco)"
+                    $p.preco = $d.preco; $p.precoOriginal = $d.precoOriginal; $mudou = $true
+                }
+            }
+        } else {
+            Write-Aviso 'Preços da Shopee: a Shopee não deixa programas lerem a página. Com as chaves da Open API (veja o LEIA-ME) eles passam a ser conferidos aqui; sem elas, use a opção 3 e adicione de novo.'
+        }
     }
     if ($problemas.Count -gt 0) {
         Write-Host "`nProdutos com problema:" -ForegroundColor Yellow

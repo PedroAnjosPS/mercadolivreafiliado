@@ -110,8 +110,9 @@ flowchart LR
   5. Salvar no Git (commit) e enviar
 ```
 
-> 💡 No Mercado Livre, o assistente preenche tudo sozinho. Na Shopee, a página não mostra os
-> dados sem um navegador de verdade, então ele pergunta nome, preço e foto.
+> 💡 No Mercado Livre, o assistente preenche tudo sozinho. Na Shopee, ele reconhece o produto e
+> a sua etiqueta de afiliado pelo link; os dados vêm da Open API (se as chaves estiverem em
+> `config.local.json`) ou ele abre o produto no navegador e pergunta nome, preço e foto.
 
 ### Jeito manual
 

@@ -124,9 +124,28 @@ Na pasta do projeto, dê **dois cliques em `assistente.cmd`**. Não precisa inst
 **Opção 2 (atualizar preços):** reconfere todos os produtos do Mercado Livre e corrige preços e descontos.
 Se um link não levar mais ao produto (anúncio acabou), ele avisa e você remove pela opção 3.
 
-**Shopee no assistente:** cole o link `s.shopee.com.br/...` normalmente. A página da Shopee quase não
-mostra dados sem um navegador de verdade, então o assistente vai **perguntar** o nome, o preço e o
-endereço da foto. Para a Shopee, o caminho realmente automático é a Open API (seção 3).
+**Shopee no assistente:** cole o link gerado no app ou no painel (`s.shopee.com.br/...`, `shp.ee/...`,
+`shope.ee/...` ou o link longo `shopee.com.br/...?utm_source=an_...`). O assistente:
+
+1. Confere para onde o link aponta e **reconhece o produto e a sua etiqueta de afiliado** (`an_...`).
+   Se o link não tiver a etiqueta, ele avisa, porque sem ela você não ganha comissão.
+2. **Com as chaves da Open API:** busca nome, preço, desconto e foto sozinho, pela API oficial.
+3. **Sem as chaves:** abre o produto no seu navegador e pergunta nome, preço, preço antigo e o
+   endereço da foto (botão direito na foto > "Copiar endereço da imagem").
+
+> Por que não lê a página sozinho, como no Mercado Livre? A Shopee bloqueia programas que tentam
+> ler a página do produto (responde "403 proibido"). O assistente respeita esse bloqueio: burlar
+> a proteção do site poderia até causar problemas com a sua conta de afiliado.
+
+**Para o assistente usar a Open API no seu PC:** crie, na pasta do projeto, um arquivo
+`config.local.json` com as suas chaves:
+
+```json
+{ "SHOPEE_APP_ID": "seu app id", "SHOPEE_SECRET": "seu secret" }
+```
+
+Esse arquivo está no `.gitignore`: ele **nunca** vai para o GitHub. Com ele, a opção 2 também
+passa a atualizar os preços da Shopee.
 
 Também dá para usar sem o menu, no PowerShell:
 
