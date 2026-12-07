@@ -18,7 +18,7 @@ Site 100% estático (só HTML, CSS e JavaScript), publicado no GitHub Pages.
 ```
 
 - `index.html`, `style/style.css`, `js/script.js`: o site. Você **não** precisa mexer neles para trocar produtos.
-- `dados/produtos.json`: **gerado automaticamente**. É o que o site lê. Não edite à mão.
+- `dados/produtos.json` e `dados/produtos.js`: **gerados automaticamente**. É o que o site lê. Não edite à mão.
 - `dados/mercadolivre.json`: sua lista de produtos do Mercado Livre, com seus links de afiliado.
 - `dados/shopee.json`: lista manual da Shopee (opcional).
 - `dados/shopee-config.json`: palavras-chave para a busca automática na Shopee.
@@ -150,10 +150,9 @@ Se o site não atualizar depois que o robô salvar um novo `produtos.json`, vá 
 
 ## 6. Testar no seu computador
 
-Abrir o `index.html` com dois cliques **não** carrega as ofertas, porque o navegador
-bloqueia a leitura de arquivos `.json` direto do disco. Use um servidor local:
-
-- **VS Code:** instale a extensão *Live Server* e clique em **Go Live**.
+É só abrir o `index.html` com dois cliques. As ofertas vêm do arquivo `dados/produtos.js`
+(a mesma informação do `produtos.json`, num formato que o navegador aceita ler direto do disco).
+Os dois arquivos são gerados juntos pelo robô; não edite nenhum deles à mão.
 
 Para rodar o robô no seu PC (opcional), instale o Node.js 20+ e, no PowerShell, na pasta do projeto:
 

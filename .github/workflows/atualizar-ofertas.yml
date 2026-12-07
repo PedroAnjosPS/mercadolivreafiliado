@@ -47,12 +47,12 @@ jobs:
 
       - name: Salvar alterações (se houver)
         run: |
-          if git diff --quiet -- dados/produtos.json; then
+          if git diff --quiet -- dados/produtos.json dados/produtos.js && [ -z "$(git status --porcelain -- dados/produtos.js)" ]; then
             echo "Nenhuma oferta mudou."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dados/produtos.json
+          git add dados/produtos.json dados/produtos.js
           git commit -m "Atualiza ofertas automaticamente"
           git push
