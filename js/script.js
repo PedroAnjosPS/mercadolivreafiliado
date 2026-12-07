@@ -90,23 +90,34 @@ function criarCard(produto) {
 
     const titulo = document.createElement("h3");
     titulo.textContent = produto.titulo;
+    titulo.title = produto.titulo; // nome completo ao passar o mouse
     info.appendChild(titulo);
 
+    // A linha do preço antigo sempre existe (fica invisível sem desconto),
+    // para todos os cards terem a mesma altura.
+    const precos = document.createElement("div");
+    precos.className = "card-precos";
+
+    const antigo = document.createElement("span");
+    antigo.className = "preco-antigo";
     if (temDesconto) {
-        const antigo = document.createElement("span");
-        antigo.className = "preco-antigo";
         antigo.textContent = formatarPreco(produto.precoOriginal);
-        info.appendChild(antigo);
+    } else {
+        antigo.classList.add("vazio");
+        antigo.textContent = " ";
+        antigo.setAttribute("aria-hidden", "true");
     }
+    precos.appendChild(antigo);
 
     const preco = document.createElement("span");
     preco.className = "preco";
     preco.textContent = formatarPreco(produto.preco);
-    info.appendChild(preco);
+    precos.appendChild(preco);
+    info.appendChild(precos);
 
     const ver = document.createElement("span");
     ver.className = "ver-oferta";
-    ver.textContent = `Ver oferta na ${NOMES_LOJAS[produto.loja] || "loja"} →`;
+    ver.textContent = "Ver oferta →";
     info.appendChild(ver);
 
     card.appendChild(info);
