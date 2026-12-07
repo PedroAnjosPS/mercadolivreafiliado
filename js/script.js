@@ -1,81 +1,184 @@
-// Gerando produtos
-const produtos = [
-    {
-        "titulo": "Calça Alfaiataria Masculina Bengaline Skinny Premium",
-        "preco": 62.99,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_989215-MLB110793790596_052026-F-calca-alfaiataria-masculina-bengaline-skinny-premium.webp",
-        "linkAfiliado": "https://meli.la/1NixPWq"
-    },
-    {
-        "titulo": "Camiseta Sepultura Roots",
-        "preco": 69.90,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_942164-MLB91323956463_082025-F-camiseta-sepultura-roots.webp",
-        "linkAfiliado": "https://meli.la/1KFcZHq"
-    },
-    {
-        "titulo": "Cd Black Sabbath: Black Sabbath ",
-        "preco": 37.90,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_644840-MLB72980554341_112023-F-cd-black-sabbath-black-sabbath.webp",
-        "linkAfiliado": "https://meli.la/2DT958L"
-    },
-    {
-        "titulo": "Smartphone Motorola Moto G06 - 128gb 4gb Ram + 8gb Ram Boost E Camera 50mp Com Ai Bateria De 5200 Mah Tela 6.9 - Azul Marinho",
-        "preco": 719.10,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_657060-MLA104761778541_012026-F.webp",
-        "linkAfiliado": "https://meli.la/1o3Fg71"
-    },
-    {
-        "titulo": "Dark Lab coqueteleira 700 ",
-        "preco": 19.90,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_784857-MLA99625616614_122025-F.webp",
-        "linkAfiliado": "https://meli.la/2ferZ5t"
-    },
-    {
-        "titulo": "Notebook Gamer Dell Alienware C7 16gb Rtx 4050 W11 - A35",
-        "preco": 7029.05,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_973553-MLA106776428822_022026-F.webp",
-        "linkAfiliado": "https://meli.la/1iRGs6s"
-    },
-    {
-        "titulo": "Chinelo Havaianas Top Adulto - Primavera/verão",
-        "preco": 32.20,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_729919-MLB81738626226_012025-F-chinelo-havaianas-top-adulto-primaveravero.webp",
-        "linkAfiliado": "https://meli.la/31Sq76D"
-    },
-    {
-        "titulo": "Chaleira Elétrica Unitermi Saara 1,8L Preto 110V ou 220V Automática",
-        "preco": 63.99,
-        "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_816115-MLA99700920860_122025-F.webp",
-        "linkAfiliado": "https://meli.la/2C1M5wj"
-    }
+// =========================================================
+// ConecFerta — carrega as ofertas do arquivo dados/produtos.json
+// Este arquivo NÃO precisa ser editado para trocar produtos:
+// os produtos ficam em dados/ (veja o LEIA-ME.md).
+// =========================================================
+
+const ARQUIVO_DADOS = "dados/produtos.json";
+
+const NOMES_LOJAS = {
+    mercadolivre: "Mercado Livre",
+    shopee: "Shopee"
+};
+
+// Só aceitamos links seguros (https) destas lojas
+const DOMINIOS_PERMITIDOS = [
+    "meli.la", "mercadolivre.com.br", "mercadolivre.com", "mercadolibre.com",
+    "shopee.com.br", "s.shopee.com.br", "shp.ee"
 ];
 
-// função para carregar os produtos no html
-function carregarProdutos() {
-    const listaProdutos = document.getElementById("lista-produtos");
+let todosProdutos = [];
+let lojaSelecionada = "todas";
+let textoBusca = "";
 
-    produtos.forEach(produto => {
-        const card = document.createElement("div");
-
-        // Formatando o preço do produto
-        const precoFormatado = produto.preco.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-
-        card.innerHTML = `
-            <a href="${produto.linkAfiliado}" 
-            target="_blank"
-            class="card">
-                <img src="${produto.imagem}" alt="${produto.titulo}">
-                <h3>${produto.titulo}</h3>
-                <p class="preco">${precoFormatado}</p>
-                
-            </a>
-        `;
-
-        listaProdutos.appendChild(card);
-    });
+function linkSeguro(url) {
+    try {
+        const u = new URL(url);
+        const host = u.hostname.toLowerCase();
+        return u.protocol === "https:" &&
+            DOMINIOS_PERMITIDOS.some(d => host === d || host.endsWith("." + d));
+    } catch {
+        return false;
+    }
 }
+
+function imagemSegura(url) {
+    try {
+        return new URL(url).protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+function formatarPreco(valor) {
+    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+// Remove acentos e deixa minúsculo, para a busca achar "eletrica" e "elétrica"
+function normalizar(texto) {
+    return String(texto).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+// Cria o card com elementos do DOM (sem innerHTML), evitando que um título
+// vindo de uma API consiga injetar código na página.
+function criarCard(produto) {
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = produto.link;
+    card.target = "_blank";
+    // "sponsored" avisa ao Google que é link de afiliado
+    card.rel = "sponsored noopener noreferrer";
+
+    const selo = document.createElement("span");
+    selo.className = "selo-loja " + produto.loja;
+    selo.textContent = NOMES_LOJAS[produto.loja] || produto.loja;
+    card.appendChild(selo);
+
+    const temDesconto = produto.precoOriginal && produto.precoOriginal > produto.preco;
+    if (temDesconto) {
+        const desconto = Math.round((1 - produto.preco / produto.precoOriginal) * 100);
+        if (desconto > 0) {
+            const seloDesc = document.createElement("span");
+            seloDesc.className = "selo-desconto";
+            seloDesc.textContent = `-${desconto}%`;
+            card.appendChild(seloDesc);
+        }
+    }
+
+    const caixaImg = document.createElement("div");
+    caixaImg.className = "card-imagem";
+    const img = document.createElement("img");
+    img.src = produto.imagem;
+    img.alt = produto.titulo;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    caixaImg.appendChild(img);
+    card.appendChild(caixaImg);
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = produto.titulo;
+    info.appendChild(titulo);
+
+    if (temDesconto) {
+        const antigo = document.createElement("span");
+        antigo.className = "preco-antigo";
+        antigo.textContent = formatarPreco(produto.precoOriginal);
+        info.appendChild(antigo);
+    }
+
+    const preco = document.createElement("span");
+    preco.className = "preco";
+    preco.textContent = formatarPreco(produto.preco);
+    info.appendChild(preco);
+
+    const ver = document.createElement("span");
+    ver.className = "ver-oferta";
+    ver.textContent = `Ver oferta na ${NOMES_LOJAS[produto.loja] || "loja"} →`;
+    info.appendChild(ver);
+
+    card.appendChild(info);
+    return card;
+}
+
+function renderizar() {
+    const lista = document.getElementById("lista-produtos");
+    const status = document.getElementById("status");
+    const busca = normalizar(textoBusca.trim());
+
+    const filtrados = todosProdutos.filter(p =>
+        (lojaSelecionada === "todas" || p.loja === lojaSelecionada) &&
+        (!busca || normalizar(p.titulo).includes(busca))
+    );
+
+    lista.replaceChildren(...filtrados.map(criarCard));
+
+    if (todosProdutos.length === 0) {
+        status.textContent = "Nenhuma oferta disponível no momento. Volte mais tarde!";
+    } else if (filtrados.length === 0) {
+        status.textContent = "Nenhuma oferta encontrada com esse filtro.";
+    } else {
+        status.textContent = `${filtrados.length} oferta(s) encontrada(s)`;
+    }
+}
+
+async function carregarProdutos() {
+    const status = document.getElementById("status");
+    try {
+        // "no-cache" faz o navegador sempre conferir se há ofertas novas
+        const resposta = await fetch(ARQUIVO_DADOS, { cache: "no-cache" });
+        if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+        const dados = await resposta.json();
+
+        todosProdutos = (dados.produtos || []).filter(p =>
+            p && p.titulo && Number(p.preco) > 0 &&
+            linkSeguro(p.link) && imagemSegura(p.imagem)
+        );
+
+        if (dados.atualizadoEm) {
+            const data = new Date(dados.atualizadoEm);
+            document.getElementById("atualizado-em").textContent =
+                "Ofertas atualizadas em " + data.toLocaleString("pt-BR");
+        }
+        renderizar();
+    } catch (erro) {
+        console.error("Erro ao carregar ofertas:", erro);
+        status.textContent = "Não foi possível carregar as ofertas agora. Tente recarregar a página.";
+    }
+}
+
+// Filtros por loja
+document.querySelectorAll(".filtro").forEach(botao => {
+    botao.addEventListener("click", () => {
+        document.querySelectorAll(".filtro").forEach(b => b.classList.remove("ativo"));
+        botao.classList.add("ativo");
+        lojaSelecionada = botao.dataset.loja;
+        renderizar();
+    });
+});
+
+// Busca (ao enviar e enquanto digita)
+const campoBusca = document.getElementById("campo-busca");
+document.getElementById("form-busca").addEventListener("submit", evento => {
+    evento.preventDefault();
+    textoBusca = campoBusca.value;
+    renderizar();
+});
+campoBusca.addEventListener("input", () => {
+    textoBusca = campoBusca.value;
+    renderizar();
+});
 
 carregarProdutos();

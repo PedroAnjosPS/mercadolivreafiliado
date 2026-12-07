@@ -1,0 +1,7 @@
+{
+  "_ajuda": "Configuração da busca AUTOMÁTICA na Shopee (só funciona depois de cadastrar SHOPEE_APP_ID e SHOPEE_SECRET nos Secrets do GitHub). 'palavrasChave': termos que a automação vai buscar. 'porPalavra': quantos produtos trazer de cada termo. 'ordenacao': 1 = relevância, 2 = mais vendidos, 3 = maior preço, 4 = menor preço, 5 = maior comissão. 'maximoTotal': limite de produtos da Shopee no site.",
+  "palavrasChave": ["fone bluetooth", "garrafa térmica", "organizador", "camiseta"],
+  "porPalavra": 4,
+  "ordenacao": 2,
+  "maximoTotal": 24
+}
