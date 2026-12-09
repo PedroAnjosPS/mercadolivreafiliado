@@ -1,6 +1,6 @@
-// Arquivo gerado automaticamente — não edite à mão.
+// Arquivo gerado automaticamente por scripts/atualizar-ofertas.mjs — não edite à mão.
 window.CONECFERTA_DADOS = {
-  "atualizadoEm": "2026-12-09T04:09:20.673Z",
+  "atualizadoEm": "2026-12-09T11:40:51.892Z",
   "produtos": [
     {
       "id": "https://meli.la/1NixPWq",
@@ -193,86 +193,6 @@ window.CONECFERTA_DADOS = {
       "origem": "manual"
     },
     {
-      "id": "shopee-22494456015",
-      "loja": "shopee",
-      "titulo": "Fone de ouvido Bluetooth Sem Fio Headphone Bluetooth Recarregável P9 Air Top Casual Esportivo",
-      "preco": 22.37,
-      "precoOriginal": 46.6,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-824gf-mf8cvs3kgwela4",
-      "link": "https://s.shopee.com.br/7pvRWxq5Fq",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-58214853079",
-      "loja": "shopee",
-      "titulo": "Fone De Ouvido Sem Fio M10 TWS Bluetooth 5.3 display Led Touch",
-      "preco": 18.99,
-      "precoOriginal": 70.33,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258z-mr0fi8bhfthid6",
-      "link": "https://s.shopee.com.br/7fc1Keqiap",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-40331456554",
-      "loja": "shopee",
-      "titulo": "Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova",
-      "preco": 20.37,
-      "precoOriginal": 27.16,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-823ob-mp7wv1fcnx8rc4",
-      "link": "https://s.shopee.com.br/6q2uL7ttHg",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-58208889792",
-      "loja": "shopee",
-      "titulo": "Fone de Ouvido Bluetooth 5.0 Sem Fio Headset Bateria de Longa Duração Fone Corrida Academia",
-      "preco": 46.99,
-      "precoOriginal": 79.64,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lw-mozd89yz0xdx96",
-      "link": "https://s.shopee.com.br/6fjU8ouWcf",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-22192647025",
-      "loja": "shopee",
-      "titulo": "caneca Kit Garrafa Térmica Vacuum Bottle Inox 500ml + 3 Xícaras Bebidas Fria ou Quente",
-      "preco": 29.98,
-      "precoOriginal": 59.96,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfgr-m9srcfiqmq8s1a",
-      "link": "https://s.shopee.com.br/50bG9lIbfl",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-58201874378",
-      "loja": "shopee",
-      "titulo": "Tampa com canudo para Copo Termico 1200ML, com canudo Flip para Drinks (NAO VEM COPO)",
-      "preco": 15.99,
-      "precoOriginal": null,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m7-mqxqqzgzl5vqe3",
-      "link": "https://s.shopee.com.br/4qHpxSJF0k",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-52858085838",
-      "loja": "shopee",
-      "titulo": "Garrafa Térmica Cabo Madeira Para Café 1l",
-      "preco": 44.99,
-      "precoOriginal": 80.34,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820ma-mvd7eu0ozvuo27",
-      "link": "https://s.shopee.com.br/4fyPl9JsLj",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-45963749827",
-      "loja": "shopee",
-      "titulo": "ROMANTIC CROWN Copo Térmico Inox Portátil 1200ml/600ml com Tampa e Canudo Garrafa Térmica Inoxidável",
-      "preco": 34.98,
-      "precoOriginal": 69.96,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mtgcw2meqoeac6",
-      "link": "https://s.shopee.com.br/4VezYqKVgi",
-      "origem": "api"
-    },
-    {
       "id": "shopee-22099046331",
       "loja": "shopee",
       "titulo": "1/2 Peças Suporte de Canto e Reta Porta Shampoo Prateleira Para Banheiro Organizador com Adesivo",
@@ -310,46 +230,6 @@ window.CONECFERTA_DADOS = {
       "precoOriginal": 17.89,
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-ml6ctmoc7ojo37",
       "link": "https://s.shopee.com.br/BW0Oss7kJ",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-51417153718",
-      "loja": "shopee",
-      "titulo": "Camiseta Masculino Light T-shirt Insider",
-      "preco": 54,
-      "precoOriginal": 186.21,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259c-mslhqjs9rqip42",
-      "link": "https://s.shopee.com.br/4LLZMXlTVE",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-22393516179",
-      "loja": "shopee",
-      "titulo": "Conjunto Infantil Masculino De Verão - Camisa + Bermuda - Tamanho 2 Ao 12 Anos",
-      "preco": 29.9,
-      "precoOriginal": 49.83,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m1-mtgzc9pi8lc1d5",
-      "link": "https://s.shopee.com.br/4VezYqkqAH",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-58206364649",
-      "loja": "shopee",
-      "titulo": "Blusa Regata Alcinha Casual Verão Confortável Suplex Poliamida Com Forro",
-      "preco": 18.65,
-      "precoOriginal": 33.91,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mrgp2tovku115a",
-      "link": "https://s.shopee.com.br/40iixvmkBC",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-44553066762",
-      "loja": "shopee",
-      "titulo": "Regata Feminina Blusa Alça fina Poliamida Premium Fitness Casual com Bojo Removível",
-      "preco": 54.95,
-      "precoOriginal": 99.91,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjughleg1zwic3",
-      "link": "https://s.shopee.com.br/4B29AEm6qF",
       "origem": "api"
     }
   ]
