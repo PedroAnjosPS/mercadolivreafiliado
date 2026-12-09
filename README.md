@@ -7,7 +7,7 @@
 Vitrine de ofertas do **Mercado Livre** e da **Shopee**, com links de afiliado,
 feita só com front-end e publicada de graça no GitHub Pages.
 
-**[🔗 Ver o site no ar](https://pedroanjosps.github.io/mercadolivreafiliado/)**
+**[🔗 Ver o site no ar](https://pedroanjosps.github.io/conecferta/)**
 
 ![HTML](https://img.shields.io/badge/HTML5-7C83EA?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-7C83EA?style=flat-square&logo=css3&logoColor=white)
@@ -75,7 +75,7 @@ flowchart LR
 ## 📁 Estrutura de pastas
 
 ```
-📦 mercadolivreafiliado
+📦 conecferta
  ┣ 📄 index.html                 → página da vitrine
  ┣ 📂 style/style.css            → visual (cores em variáveis no topo)
  ┣ 📂 js/script.js               → monta os cards, busca e filtros
