@@ -1,6 +1,6 @@
-// Arquivo gerado automaticamente por scripts/atualizar-ofertas.mjs — não edite à mão.
+// Arquivo gerado automaticamente — não edite à mão.
 window.CONECFERTA_DADOS = {
-  "atualizadoEm": "2026-12-09T04:01:45.829Z",
+  "atualizadoEm": "2026-12-09T04:09:20.673Z",
   "produtos": [
     {
       "id": "https://meli.la/1NixPWq",
@@ -36,8 +36,8 @@ window.CONECFERTA_DADOS = {
       "id": "https://meli.la/1o3Fg71",
       "loja": "mercadolivre",
       "titulo": "Smartphone Motorola Moto G06 - 128gb 4gb Ram + 8gb Ram Boost E Camera 50mp Com Ai Bateria De 5200 Mah Tela 6.9 - Azul Marinho",
-      "preco": 799,
-      "precoOriginal": 887.78,
+      "preco": 889,
+      "precoOriginal": null,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_657060-MLA104761778541_012026-F.webp",
       "link": "https://meli.la/1o3Fg71",
       "origem": "manual"
@@ -86,9 +86,9 @@ window.CONECFERTA_DADOS = {
       "id": "https://meli.la/2LsRAQ8",
       "loja": "mercadolivre",
       "titulo": "Ocarina Cerâmica Alto C 12 Tons Estojo Azul",
-      "preco": 57.53,
-      "precoOriginal": null,
-      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_775382-CBT112656908576_062026-F.webp",
+      "preco": 54.93,
+      "precoOriginal": 63.92,
+      "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_702588-CBT122109133453_112026-F.webp",
       "link": "https://meli.la/2LsRAQ8",
       "origem": "manual"
     },
@@ -116,7 +116,7 @@ window.CONECFERTA_DADOS = {
       "id": "https://meli.la/298GAA7",
       "loja": "mercadolivre",
       "titulo": "Micro-ondas Electrolux 23L Branco Efficient com Descongelamento Assistido ME23B",
-      "preco": 406.43,
+      "preco": 493.73,
       "precoOriginal": 659,
       "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_784743-MLA99443026688_112025-F.webp",
       "link": "https://meli.la/298GAA7",
@@ -127,7 +127,7 @@ window.CONECFERTA_DADOS = {
       "loja": "shopee",
       "titulo": "Creatina Monohidratada Pura 300g Dark Lab - 100% Pura",
       "preco": 39.9,
-      "precoOriginal": null,
+      "precoOriginal": 75.28,
       "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l8-ms0du9lcw8p1d3.webp",
       "link": "https://s.shopee.com.br/4fyMPIc8sL",
       "origem": "manual"
@@ -136,8 +136,8 @@ window.CONECFERTA_DADOS = {
       "id": "https://s.shopee.com.br/2qWiE7nD7a",
       "loja": "shopee",
       "titulo": "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta",
-      "preco": 88.35,
-      "precoOriginal": null,
+      "preco": 95.99,
+      "precoOriginal": 299.97,
       "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m5-mv3iib53t4owb4@resize_w450_nl.webp",
       "link": "https://s.shopee.com.br/2qWiE7nD7a",
       "origem": "manual"
@@ -147,7 +147,7 @@ window.CONECFERTA_DADOS = {
       "loja": "shopee",
       "titulo": "Bota Coturno Masculino Adventure De Qualidade e Barato Mega Oferta",
       "preco": 49.8,
-      "precoOriginal": null,
+      "precoOriginal": 60,
       "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mruiyl5o5hj8dc@resize_w450_nl.webp",
       "link": "https://s.shopee.com.br/2qWiEBGJcN",
       "origem": "manual"
@@ -156,8 +156,8 @@ window.CONECFERTA_DADOS = {
       "id": "https://s.shopee.com.br/2qWiEFsi4F",
       "loja": "shopee",
       "titulo": "Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coffee Cappuccino Kit Talheres",
-      "preco": 190,
-      "precoOriginal": null,
+      "preco": 209.9,
+      "precoOriginal": 308.68,
       "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-ms42s3kelced28.webp",
       "link": "https://s.shopee.com.br/2qWiEFsi4F",
       "origem": "manual"
@@ -166,8 +166,8 @@ window.CONECFERTA_DADOS = {
       "id": "https://s.shopee.com.br/3VmP8U8Rja",
       "loja": "shopee",
       "titulo": "Game Stick Gd10 37000mil Games 64gb 2 Wireless Controllers-Ready for Delivery Retro for PSP PS1 GBA",
-      "preco": 123.49,
-      "precoOriginal": null,
+      "preco": 139.99,
+      "precoOriginal": 159.08,
       "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-81zvc-mmv63nodmubmf6@resize_w450_nl.webp",
       "link": "https://s.shopee.com.br/3VmP8U8Rja",
       "origem": "manual"
@@ -186,8 +186,8 @@ window.CONECFERTA_DADOS = {
       "id": "https://s.shopee.com.br/1W1KkvqlGP",
       "loja": "shopee",
       "titulo": "Playstation 2 + OPL + Controle + Jogos - PS2 Sem Leitor",
-      "preco": 623.79,
-      "precoOriginal": null,
+      "preco": 678.03,
+      "precoOriginal": 699,
       "imagem": "https://down-br.img.susercontent.com/file/br-11134201-820lg-mujfnfg79dky04.webp",
       "link": "https://s.shopee.com.br/1W1KkvqlGP",
       "origem": "manual"
