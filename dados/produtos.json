@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-10T03:19:41.792Z",
+  "atualizadoEm": "2026-12-10T23:04:49.163Z",
   "produtos": [
     {
       "id": "https://meli.la/1NixPWq",
@@ -216,7 +216,7 @@
       "loja": "shopee",
       "titulo": "Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova",
       "preco": 20.37,
-      "precoOriginal": 28.29,
+      "precoOriginal": 30.4,
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-823ob-mp7wv1fcnx8rc4",
       "link": "https://s.shopee.com.br/30qDK5JI1J",
       "origem": "api"
@@ -309,46 +309,6 @@
       "precoOriginal": 17.89,
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-ml6ctmoc7ojo37",
       "link": "https://s.shopee.com.br/2BH6KYnLJ8",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-51417153718",
-      "loja": "shopee",
-      "titulo": "Camiseta Masculino Light T-shirt Insider",
-      "preco": 54,
-      "precoOriginal": 186.21,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b1-mslhnyfht91jde",
-      "link": "https://s.shopee.com.br/AKco3ZVS7f",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-22393516179",
-      "loja": "shopee",
-      "titulo": "Conjunto Infantil Masculino De Verão - Camisa + Bermuda - Tamanho 2 Ao 12 Anos",
-      "preco": 29.9,
-      "precoOriginal": 49.83,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820m1-mtgzc9pi8lc1d5",
-      "link": "https://s.shopee.com.br/9V3h42YcoW",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-58206364649",
-      "loja": "shopee",
-      "titulo": "Blusa Regata Alcinha Casual Verão Confortável Suplex Poliamida Com Forro",
-      "preco": 18.65,
-      "precoOriginal": 33.91,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-mrgp2tovku115a",
-      "link": "https://s.shopee.com.br/9KkGrjZG9V",
-      "origem": "api"
-    },
-    {
-      "id": "shopee-44553066762",
-      "loja": "shopee",
-      "titulo": "Regata Feminina Blusa Alça fina Poliamida Premium Fitness Casual com Bojo Removível",
-      "preco": 54.95,
-      "precoOriginal": 99.91,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjughleg1zwic3",
-      "link": "https://s.shopee.com.br/9pgXSeXM8c",
       "origem": "api"
     }
   ]
