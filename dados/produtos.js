@@ -1,6 +1,6 @@
 // Arquivo gerado automaticamente por scripts/atualizar-ofertas.mjs — não edite à mão.
 window.CONECFERTA_DADOS = {
-  "atualizadoEm": "2026-12-11T15:22:35.972Z",
+  "atualizadoEm": "2026-12-12T09:45:41.262Z",
   "produtos": [
     {
       "id": "https://meli.la/1NixPWq",
@@ -196,8 +196,8 @@ window.CONECFERTA_DADOS = {
       "id": "shopee-22494456015",
       "loja": "shopee",
       "titulo": "Fone de ouvido Bluetooth Sem Fio Headphone Bluetooth Recarregável P9 Air Top Casual Esportivo",
-      "preco": 24.87,
-      "precoOriginal": 48.76,
+      "preco": 22.37,
+      "precoOriginal": 46.6,
       "imagem": "https://cf.shopee.com.br/file/sg-11134201-824gf-mf8cvs3kgwela4",
       "link": "https://s.shopee.com.br/20xg8FN635",
       "origem": "api"
@@ -246,8 +246,8 @@ window.CONECFERTA_DADOS = {
       "id": "shopee-22393516179",
       "loja": "shopee",
       "titulo": "Conjunto Infantil Masculino De Verão - Camisa + Bermuda - Tamanho 2 Ao 12 Anos",
-      "preco": 39.9,
-      "precoOriginal": 49.87,
+      "preco": 29.9,
+      "precoOriginal": 49.83,
       "imagem": "https://cf.shopee.com.br/file/br-11134207-820m1-mtgzc9pi8lc1d5",
       "link": "https://s.shopee.com.br/9V3h42YcoW",
       "origem": "api"
@@ -258,7 +258,7 @@ window.CONECFERTA_DADOS = {
       "titulo": "Daily T-shirt Insider",
       "preco": 75,
       "precoOriginal": 138.89,
-      "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zvr-mimqzej64v0h61",
+      "imagem": "https://cf.shopee.com.br/file/sg-11134201-82600-mlbw7dkwakudc3",
       "link": "https://s.shopee.com.br/9pgZrBiMZG",
       "origem": "api"
     },
